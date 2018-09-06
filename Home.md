@@ -4,4 +4,4 @@ Welcome to the CMS-Revolution wiki!
 
 Software platform that allow the management of Sinapse Devices using MQTT protocol. The CMS-Revolution is at the same time a Web Application that represent a Sinapse ecosystem and a MQTT Client that allows the communication with the Sinapse devices in two directions: Publishing (Acting) and Subscribing (Monitoring) 
 
-
+![CMS Revolution Architecture](https://github.com/Sinapse-Energia/CMS-Revolution/blob/master/CMS-Revolution-global-architecture.png)

@@ -13,3 +13,5 @@ Here is the global distribution of the pages in the CMS-Revolution. The meaning 
 - Green: Required for MVP-1
 - Yellow: Required for MVP-2
 - White: Advanced features
+
+![CMS-Revolution Site Map](https://github.com/Sinapse-Energia/CMS-Revolution/blob/master/CMS-Revolution-site-map.png)

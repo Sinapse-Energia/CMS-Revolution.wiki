@@ -19,6 +19,7 @@ The CMC contains up to 7 relays and several analog / digital IO that ease the in
 |----------------|-----|----|---- |
 | Name | text | Y |  | 
 | ID_Code| text | Y |  |
+| ID_Communication| text| Y | |
 | Location| text | Y |  |
 | Longitude| double | Y |  |
 | Latitude| double | Y |  |
@@ -35,7 +36,32 @@ The CMC contains up to 7 relays and several analog / digital IO that ease the in
 
 ## Operation Data
 
+TBD
+
 ## Features
 
+TBD
+
 ## MQTT API
+
+### TOPICS
+
+**From CMS-Revolution point of view**
+
+| Type | Topic | Messages | Comment | 
+|----------------|-----|----|---- |
+| PUBLISH | {INSTALLATION_NAME}/CMC/ACT/{CMC_ID}  | TBD | CMS publish a message in order to act over the CMC with ID_RADIO  |
+| SUBSCRIPTION | {INSTALLATION_NAME}/CMC/MEASUREMENTS  | TBD | CMS receives responses to on demand questions |
+| SUBSCRIPTION | {INSTALLATION_NAME}/CMC/PERIODIC  | TBD | CMS receives responses to periodic questions |
+| SUBSCRIPTION | {INSTALLATION_NAME}/CMC/ALERTS  | TBD | CMS receives alerts calculated in the CMC device  | 
+
+**Explanation of variables**
+
+* INSTALLATION_NAME : Is the identification of a concrete project. Each CMS-Revolution instance have an INSTALLATION_NAME
+* CMC_ID: Is the ID_Communication of the CMC. Each CMC has a communication ID. Normally is the 6 last digits of the transceiver MAC. It can be also a Broadcast ID where all the CMCs are listening, used normally to act over all the CMCs of an installation at the same time
+
+
+ 
+
+### MESSAGES
  

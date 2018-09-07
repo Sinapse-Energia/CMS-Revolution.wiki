@@ -44,6 +44,8 @@ TBD
 
 ## MQTT API
 
+The Sinapse MQTT API is provided through a RoR gem. Here are explained the messages itself and also how to use the gem in order to desired message
+
 ### TOPICS
 
 **From CMS-Revolution point of view**
@@ -65,4 +67,99 @@ TBD
  
 
 ### MESSAGES
+
+#### ACT over Relays (On demand)
+
+* Message : `11;ACTN1;ACTN2;ACTN3;ACTN4;ACTN5;ACTN6;ACTN7;OVERWRITE_SCHEDULER;` , where NM could have the values [1 / 0 / X] and OVERWRITE_SCHEDULER is can be TRUE / FALSE
+* Example : `11;ACT1;ACT1;ACT1;ACT0;ACT0;ACT0;ACTX;` : Set relays 1,2 and 3 to ON, 4,5 and 6 to OFF and 7 leave as actual status 
+* Published through: `{INSTALLATION_NAME}/CMC/ACT/{CMC_ID}` 
+* Response: -
+* Behaviour: Message published to act on demand over the relays of the device. 1 means ON, 0 means OFF and X means leave as the actual status
+
+**Note** The CMC has 7 relays
+
+
+#### ACT over Relays (Periodic / scheduled)
+
+* Message : `10;RELNS;H1H1:M1M1;H2H2:M2M2;NTIMES;`,where N is the number of the relay and S is the status to be applied, so N : [0 .. 7] and S is [1 / 0 / X] and NTIMES represents the number of the days or always (-1)
+* Example : `10;REL41;20:00;23:00;-1;` , The relay 4 for be set to ON between 20:00 and 23:00 always, the rest of the day will the relay will be set to OFF (See Note1) 
+* Published through: `{INSTALLATION_NAME}/CMC/ACT/{CMC_ID}`
+* Response: -
+* Behaviour: Message to act periodically at scheduled times over the relays. A message applies ONLY to one relay.  
+
+**Note 1** Relays actuation are bi-state signals, can be 1 (ON) or 0 (OFF). When a scheduled action is set in an interval, a day will be considered as a complete interval with 2 sub-intervals with each state.
+
+**Note 2** The time (HH:MM) can be related with a offset over Sunset / Sunrise. It is used a special notation in this case: SR+-OFFSET or SS+-OFFSET where SR means Sunrise and SS means Sunset and the OFFSET is set in minutes (1440 is the Maximum). Example: `10;REL41;SR+15;SS-15;-1;`
+
+##### Interaction between actuation. OnDemand vs Scheduler
+
+If a ondemand (11;) command is sent during an scheduler (10;), the behaviour should be the following one:
+
+- 11; with OVERWRITE_SCHEDULER == FALSE: The relays should get the value set by 11; until the next step of 10;, then continue with the scheduler set by 10;
+
+- 11; with OVERWRITE_SCHEDULER == TRUE: The relays should get the value set by 11; and remove the scheduler set by 10; of the relays with values different to X. (Default behaviour)
+
+***
+
+#### Ask about status (On demand)
+
+* Message : `L3_READ_METERING_OD;`
+* Published through: `{INSTALLATION_NAME}/CMC/ACT/{CMC_ID}`
+* Response : `L3_READ_METERING_R;...;` See Measurement command
+* Behaviour : Get the current status of the network analyzer via Modbus and return the status
+
+
+#### Ask about status (Periodically)
+
+* Message : `L3_READ_METERING_P;MIN;H1H1:M1M1;H2H2:M2M2;NTIMES;` Same as EPD but the hours could be relative to Sunset / Sunrise. See Note 1
+* Published through: `INSTALLATION_NAME/CMC/ACT/CMC_ID`
+* Response : `L3_READ_METERING_R;...;` See Measurement command
+* Behaviour : Get the current status of the network analyzer via Modbus and return the status
+
+**Note 1** The time (HH:MM) can be related with a offset over Sunset / Sunrise. It is used a special notation in this case: SR+-OFFSET or SS+-OFFSET where SR means Sunrise and SS means Sunset and the OFFSET is set in minutes (1440 is the Maximum). Example: `10;REL41;SR+15;SS-15;-1;`
+
+#### Measurements 
+
+* Message: `L3_READ_METERING_R;CMC_ID;I1;I2;I3;IN;U12;U23;U31;V1N;V2N;V3N;P1;P2;P3;Q1;Q2;Q3;S1;S2;S3;FDP1;FDP2;FDP3;FDPS1;FDPS2;FDPS3;EP1;EP2;EP3;EQ1;EQ2;EQ3;ES1;ES2;ES3;F;TIMESTAMP;`. Meaning of each field is explained in the Note 1 
+* Received through: `{INSTALLATION_NAME}/CMC/MEASUREMENTS` or `{INSTALLATION_NAME}/CMC/PERIODIC` 
+* Response_to: `L3_READ_METERING_OD;` and `L3_READ_METERING_P;`
+* Behaviour: Response to the Read Metering commands. The message contains the values got from the Network Analyzer via Modbus. See Note 2
+
+**Note 1**
+
+* L3_READ_METERING_R: Command ID
+* CMC_ID: Device ID.
+* I1:   phase1, maximum current threshold. [+/-1mA precision].
+* I2:   phase2, maximum current threshold. [+/-1mA precision].
+* I3:   phase3, maximum current threshold. [+/-1mA precision].
+* IN:  neutral, maximum current threshold. [+/-1mA precision].
+* U12: phase1, maximum voltage threshold. [+/-0.1V precision].
+* U23: phase2, maximum voltage threshold. [+/-0.1V precision].
+* U31: phase3, maximum voltage threshold. [+/-0.1V precision].
+* V1N: line1, maximum voltage threshold. [+/-0.1V precision].
+* V2N: line2, maximum voltage threshold. [+/-0.1V precision].
+* V3N: line3, maximum voltage threshold  [+/-0.1V precision].
+* P1: phase1 active power [+/-0.1W precision].
+* P2: phase2 active power [+/-0.1W precision].
+* P3: phase3 active power [+/-0.1W precision].
+* Q1: phase1 reactive power [+/-0.1VAr precision].
+* Q2: phase2 reactive power [+/-0.1VAr precision].
+* Q3: phase3 reactive power [+/-0.1VAr precision].
+* S1: phase1 apparent power [+/-0.1VA precision].
+* S2: phase2 apparent power [+/-0.1VA precision].
+* S3: phase3 apparent power [+/-0.1VA precision].
+* FDP: power factor [+/- 0.01 precision].
+* FDPS: power factor sector: -1 = inductive, 1 = capacitive.
+* EP:  Aggregated active energy consumption since last publication [+/-0.1Wh precision].
+* EQ: Aggregated reactive energy consumption since last publication [+/-0.1VArh precision].
+* ES: Aggregated apparent energy consumption since last publication [+/-0.1Vah precision].
+* F: Frequency of lines [+/-0.1Hz precision].
+* TIMESTAMP: Timestamp of the measurement, format 4 bytes UNIX Time*
+
+
+
+
+
+### GEM Mapping
+
  

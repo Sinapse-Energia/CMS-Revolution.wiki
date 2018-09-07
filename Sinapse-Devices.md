@@ -53,7 +53,8 @@ TBD
 | PUBLISH | {INSTALLATION_NAME}/CMC/ACT/{CMC_ID}  | TBD | CMS publish a message in order to act over the CMC with CMC_ID |
 | SUBSCRIPTION | {INSTALLATION_NAME}/CMC/MEASUREMENTS  | TBD | CMS receives responses to on demand questions |
 | SUBSCRIPTION | {INSTALLATION_NAME}/CMC/PERIODIC  | TBD | CMS receives responses to periodic questions |
-| SUBSCRIPTION | {INSTALLATION_NAME}/CMC/ALERTS  | TBD | CMS receives alerts calculated in the CMC device  | 
+| SUBSCRIPTION | {INSTALLATION_NAME}/CMC/ALERTS  | TBD | CMS receives alerts calculated in the CMC device  |
+| SUBSCRIPTION | {INSTALLATION_NAME}/CMC/DEBUG  | TBD | CMS receives debug messages from CMC  | 
 
 **Explanation of variables**
 

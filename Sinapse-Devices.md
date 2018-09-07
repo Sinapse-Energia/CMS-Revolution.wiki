@@ -69,7 +69,15 @@ The CMC contains up to 7 relays and several analog / digital IO that ease the in
 
 ## Features
 
-TBD
+1. CMS-Revolution should be able to manage N relays. Max N = 200
+2. CMS-Revolution should provide an easy to use interface in order to act (On Demand) over the relays of a CMC
+3. CMS-Revolution should provide an easy to use interface in order to act (On Demand) over the relays of M CMCs
+4. CMS-Revolution should provide an easy to use interface in order to act (Scheduler) over the relays of a CMC
+5. CMS-Revolution should provide an easy to use interface in order to act (Scheduler) over the relays of M CMCs
+6. CMS-Revolution should provide a way to see the current status of the relays of a CMC
+7. CMS-Revolution should provide a way to see the current status of the relays of M CMC
+8. CMS-Revolution should provide a way to see the monitored magnitudes in real time and historically. Table / Graphical representation should be used.  
+9. All the representation of the monitored magnitudes should be downloadable in .pdf
 
 ## MQTT API
 

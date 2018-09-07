@@ -15,3 +15,7 @@ Here is the global distribution of the pages in the CMS-Revolution. The meaning 
 - White: Advanced features
 
 ![CMS-Revolution Site Map](https://github.com/Sinapse-Energia/CMS-Revolution/blob/master/CMS-Revolution-site-map.png)
+
+# Development Plan
+
+[Development plan](https://github.com/Sinapse-Energia/CMS-Revolution/wiki/Development-Plan-&-Requirements)

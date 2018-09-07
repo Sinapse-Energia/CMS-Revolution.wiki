@@ -36,7 +36,36 @@ The CMC contains up to 7 relays and several analog / digital IO that ease the in
 
 ## Operation Data
 
-TBD
+| Name | Type | Required | Comment | 
+|----------------|-----|----|---- |
+| Relay_Status | array | Y | Represents the status of the seven (7) relays. It is necessary to have its Real time status and its Historical status | 
+| Schedulers | Object | Y | Schedulers to be applied to the relays. Basically is the expected status of the relays in the future depending the day and time |
+| I1| float | Y | |
+| I2| float | Y |  |
+| I3| float | Y |  |
+| IN| float | Y |  |
+| U12| float | Y | |
+| U23| float | Y |  |
+| U32| float | Y |  |
+| V1N| float | Y | |
+| V2N| float | Y |  |
+| V3N| float | Y |  |
+| P1| float | Y | |
+| P2| float | Y |  |
+| P3| float | Y |  |
+| Q1| float | Y | |
+| Q2| float | Y |  |
+| Q3| float | Y |  |
+| FDP| float | Y | |
+| FDPS| float | Y |  |
+| EP| float | Y |  |
+| EQ| float | Y |  |
+| ES| float | Y |  |
+| F| float | Y |  |
+| TIMESTAMP| integer | Y |  |
+
+
+
 
 ## Features
 

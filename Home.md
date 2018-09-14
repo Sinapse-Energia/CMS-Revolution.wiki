@@ -6,6 +6,8 @@ Software platform that allow the management of Sinapse Devices using MQTT protoc
 
 ![CMS Revolution Architecture](https://github.com/Sinapse-Energia/CMS-Revolution/blob/master/CMS-Revolution-global-architecture.png)
 
+The application should be developed in Ruby on Rails 4 or superior 
+
 # Site Map
 
 Here is the global distribution of the pages in the CMS-Revolution. The meaning of the colors are the following:

@@ -13,13 +13,13 @@ This device is normally installed in a control panel of a electrical installatio
 The CMC speaks the Sinapse MQTT protocol, easing actuation over it and its monitoring. 
 The CMC contains up to 7 relays and several analog / digital IO that ease the installation of third party sensors and actuators.
 
-## Static Data
+## Static Data For CMC
 
 | Name | Type | Required | Comment | 
 |----------------|-----|----|---- |
 | Name | text | Y |  | 
-| ID_Code| text | Y |  |
-| ID_Communication| text| Y | |
+| ID_Code| text | Y | Unique |
+| ID_Communication| text| Y | Unique |
 | Location| text | Y |  |
 | Longitude| double | Y |  |
 | Latitude| double | Y |  |

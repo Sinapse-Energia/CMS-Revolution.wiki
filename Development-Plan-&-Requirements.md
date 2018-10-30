@@ -26,6 +26,19 @@
 * The user should be able to see the real time status of a CMC.
 * The user should be able to see the monitored magnitudes of a CMC in real time.
 
+## Views
+
+### Monitoring > Real Time
+
+* Table with a row per CMC with CMC_NAME, CMC_ID, CMC_RADIO and last message received
+* Clicking in a CMC, the next information should be displayed after the table: 
+* Once selected the CMC, last 10 messages recived
+* Once selected the CMC, The CMS-R will display a chart for each kind of magnitude (I, V, P..etc) with the last 24 hour measurements. 
+* Each magnitude chart will display all the magnitudes of same type. Eg: for magnitude "Current" will be displayed I1, I2, I3 and IN,  for magnitude "Voltage" will be displayed U12, U23, U31, V1N, V2N and V3N and so on.
+* A "user defined" chart where the user can select 3 magnitudes and in order to compare them in the last 24 hours
+
+ 
+
 # MVP - 2
 
 # Advanced features

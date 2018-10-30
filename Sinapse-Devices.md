@@ -103,7 +103,7 @@ DATA MODEL TO BE DESIGNED
 
 ## Features
 
-1. CMS-Revolution should be able to manage N relays. Max N = 200
+1. CMS-Revolution should be able to manage N CMCs. Max N = 200
 2. CMS-Revolution should provide an easy to use interface in order to act (On Demand) over the relays of a CMC
 3. CMS-Revolution should provide an easy to use interface in order to act (On Demand) over the relays of M CMCs
 4. CMS-Revolution should provide an easy to use interface in order to act (Scheduler) over the relays of a CMC

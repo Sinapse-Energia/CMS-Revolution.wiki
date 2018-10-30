@@ -36,10 +36,14 @@ The CMC contains up to 7 relays and several analog / digital IO that ease the in
 
 ## Operation Data
 
+The operational data of a CMC is divided in three different parts, **all of them linked with an existing CMC**. 
+
+### Monitoring data
+
+Data sent by a CMC that characterizes how is working the CMC. 
+
 | Name | Type | Required | Comment | 
 |----------------|-----|----|---- |
-| Relay_Status | array | Y | Represents the status of the seven (7) relays. It is necessary to have its Real time status and its Historical status | 
-| Schedulers | Object | Y | Schedulers to be applied to the relays. Basically is the expected status of the relays in the future depending the day and time |
 | I1| float | Y | |
 | I2| float | Y |  |
 | I3| float | Y |  |
@@ -56,14 +60,44 @@ The CMC contains up to 7 relays and several analog / digital IO that ease the in
 | Q1| float | Y | |
 | Q2| float | Y |  |
 | Q3| float | Y |  |
-| FDP| float | Y | |
-| FDPS| float | Y |  |
-| EP| float | Y |  |
-| EQ| float | Y |  |
-| ES| float | Y |  |
+| FDP1| float | Y | |
+| FDP2| float | Y | |
+| FDP3| float | Y | |
+| FDPS1| float | Y |  |
+| FDPS2| float | Y |  |
+| FDPS3| float | Y |  |
+| EP1| float | Y |  |
+| EP2| float | Y |  |
+| EP3| float | Y |  |
+| EQ1| float | Y |  |
+| EQ2| float | Y |  |
+| EQ3| float | Y |  |
+| ES1| float | Y |  |
+| ES2| float | Y |  |
+| ES3| float | Y |  |
 | F| float | Y |  |
-| TIMESTAMP| integer | Y |  |
+| TIMESTAMP| timestamp | Y |  |
 
+### Relay status data
+
+The relay status are set by the user sending a command. The CMC send also how are they relays after a question. The relay status set bu the user should be saved in a table. The relay status sent by the CMC should be also saved in another table
+
+| Name | Type | Required | Comment | 
+|----------------|-----|----|---- |
+| Relay_Status_user | array | Y | Represents the status of the seven (7) relays| 
+| TIMESTAMP| timestamp | Y |  |
+
+
+| Name | Type | Required | Comment | 
+|----------------|-----|----|---- |
+| Relay_Status_device | array | Y | Represents the status of the seven (7) relays| 
+| TIMESTAMP| timestamp | Y |  |
+
+### Schedulers
+
+Data set by the user in the CMS-R. It represents how will be set the relays in a concrete date. 
+
+DATA MODEL TO BE DESIGNED
 
 
 

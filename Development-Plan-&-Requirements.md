@@ -28,6 +28,14 @@
 
 ## Views
 
+### MQTT
+
+![MQTT Connect](https://github.com/Sinapse-Energia/CMS-Revolution/blob/master/CMS-R%20-%20MQTT_Connect.png)
+
+![MQTT Publish](https://github.com/Sinapse-Energia/CMS-Revolution/blob/master/CMS-R%20-%20MQTT_Publish.png)
+
+![MQTT Subscribe](https://github.com/Sinapse-Energia/CMS-Revolution/blob/master/CMS-R%20-%20MQTT_Subscribe.png)
+
 ### Monitoring > Real Time
 
 * Table with a row per CMC with CMC_NAME, CMC_ID, CMC_RADIO and last message received
@@ -36,6 +44,8 @@
 * Once selected the CMC, The CMS-R will display a chart for each kind of magnitude (I, V, P..etc) with the last 24 hour measurements. 
 * Each magnitude chart will display all the magnitudes of same type. Eg: for magnitude "Current" will be displayed I1, I2, I3 and IN,  for magnitude "Voltage" will be displayed U12, U23, U31, V1N, V2N and V3N and so on.
 * A "user defined" chart where the user can select 3 magnitudes and in order to compare them in the last 24 hours
+
+![Monitors - Real Time](https://github.com/Sinapse-Energia/CMS-Revolution/blob/master/CMS-R%20-%20Monitors%20_%20Real%20Time.png)
 
  
 

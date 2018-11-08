@@ -47,7 +47,30 @@
 
 ![Monitors - Real Time](https://github.com/Sinapse-Energia/CMS-Revolution/blob/master/CMS-R%20-%20Monitors%20_%20Real%20Time.png)
 
- 
+### Actuators > Real Time (On demand)
+
+* Table with a row per CMC with CMC_NAME, CMC_ID, CMC_RADIO and current status of the relays. 
+* If the CMC have less than 7 relays (number of circuits). All the relays until 7 should contains the value X 
+* Combobox where the user can select ONE or SEVERAL CMCs
+* **Tri state button** per relay where the user can select OFF, ON or X (leave as it is). Example of tri-state button: https://codepen.io/goldsteinr/pen/ftysC
+* The user, after select the desired relay status can send the message to the selected CMCs.
+* The should be published in the correct topic and should contains the correct values. See [Act on demand message](https://github.com/Sinapse-Energia/CMS-Revolution/wiki/Sinapse-Devices#act-over-relays-on-demand)
+* If the user select N CMCs, then the message should be published in N topics. 
+* In MVP-1, the value if overwrite scheduler should be always TRUE. 
+* After send the message, the current status of the relays should be saved and the database (operational data) and displayed in the table displaying the status of the relays
+
+
+![Actuator - Real Time](https://github.com/Sinapse-Energia/CMS-Revolution/blob/master/CMS-R-Actuators%20_%20On%20Demand.png)
+
+*Example*
+
+The user select the CMCs House 1 (CMC RADIO = 123456) and House 2 (CMC RADIO = AB1235) and set ON the relays 1 & 3, set OFF the relay 2 and leave the others in the current state. Supposing the installation name is DEMOSTRADOR, then should be published next messages in the following topics:
+
+TOPIC: **DEMOSTRADOR/CMC/ACT/123456** , MSG:  **11;ACT1;ACT0;ACT1;ACTX;ACTX;ACTX;ACTX;TRUE;**
+TOPIC: **DEMOSTRADOR/CMC/ACT/AB1235** , MSG:  **11;ACT1;ACT0;ACT1;ACTX;ACTX;ACTX;ACTX;TRUE;**
+
+
+
 
 # MVP - 2
 

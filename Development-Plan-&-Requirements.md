@@ -67,6 +67,7 @@
 The user select the CMCs House 1 (CMC RADIO = 123456) and House 2 (CMC RADIO = AB1235) and set ON the relays 1 & 3, set OFF the relay 2 and leave the others in the current state. Supposing the installation name is DEMOSTRADOR, then should be published next messages in the following topics:
 
 TOPIC: **DEMOSTRADOR/CMC/ACT/123456** , MSG:  **11;ACT1;ACT0;ACT1;ACTX;ACTX;ACTX;ACTX;TRUE;**
+
 TOPIC: **DEMOSTRADOR/CMC/ACT/AB1235** , MSG:  **11;ACT1;ACT0;ACT1;ACTX;ACTX;ACTX;ACTX;TRUE;**
 
 
